@@ -17,43 +17,44 @@ class Player():
         self.round_losses = 0
         self.round_ties = 0
 
-    def get_play(self, round_number):
+    def get_play(self, round_number, p1, p2):
         """Returns the play for match 1 through 5 (one based)"""
-        content = []
-        with open("players.csv", "r", newline = "", encoding = "utf-8") as file:
-            reader = csv.DictReader(file)
-            for row in reader:
-                player_info = [row["name"], row[f"play{round_number+1}"]]
-                content.append(player_info)
-        return content
+        return f"SERIES {round_number}: {p1[0].title()} vs. {p2[0].title()}"
+
 
     def record_round(self, result): #Updates the round variables
         """Increment the appropriate round statistic"""
-        result = result.strip().lower()
-        if result == "win":
-            self.round_wins += 1
-        elif result == "tie":
-            self.round_ties += 1
-        elif result == "loss":
-            self.round_losses += 1
-        else:
+        try:
+            result = result.strip().lower()
+            if result == "win":
+                self.round_wins += 1
+            elif result == "tie":
+                self.round_ties += 1
+            elif result == "loss":
+                self.round_losses += 1
+            else:
+                raise InvalidResultError("Must pass in 'win', 'loss', or 'tie'.")
+        except AttributeError:
             raise InvalidResultError("Must pass in 'win', 'loss', or 'tie'.")
 
     def record_series(self, result): #Updates the series statistics
         """Increment the appropriate series statistic"""
-        result = result.strip().lower()
-        if result == "win":
-            self.series_wins += 1
-        elif result == "tie":
-            self.series_ties += 1
-        elif result == "loss":
-            self.series_losses += 1
-        else:
+        try:
+            result = result.strip().lower()
+            if result == "win":
+                self.series_wins += 1
+            elif result == "tie":
+                self.series_ties += 1
+            elif result == "loss":
+                self.series_losses += 1
+            else:
+                raise InvalidResultError("Must pass in 'win', 'loss', or 'tie'.")
+        except AttributeError:
             raise InvalidResultError("Must pass in 'win', 'loss', or 'tie'.")
 
     def __str__(self):
         """Returns a readable representation of the player and statistics"""
-        # Number 8 on the assignment sheet
+        
 
 
 if __name__ == "__main__":
